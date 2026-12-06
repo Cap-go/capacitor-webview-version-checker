@@ -47,7 +47,7 @@ public class WebviewVersionCheckerPlugin extends Plugin {
         return sdf;
     });
 
-    private final String pluginVersion = "9.0.0";
+    private final String pluginVersion = "9.1.0";
     private final WebviewVersionChecker versionChecker = new WebviewVersionChecker();
 
     private RuntimeOptions runtimeOptions = new RuntimeOptions();
