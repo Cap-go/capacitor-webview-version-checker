@@ -472,4 +472,12 @@ export interface WebviewVersionCheckerPlugin {
     eventName: 'webViewOutdated',
     listenerFunc: (status: WebViewVersionStatus) => void,
   ): Promise<PluginListenerHandle>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.0.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }

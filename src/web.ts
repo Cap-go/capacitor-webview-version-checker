@@ -188,6 +188,10 @@ export class WebviewVersionCheckerWeb extends WebPlugin implements WebviewVersio
     };
   }
 
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
+
   private detectCurrentVersion(): string {
     const chromiumMatch = navigator.userAgent.match(/Chrome\/([\d.]+)/i);
     if (chromiumMatch?.[1]) {

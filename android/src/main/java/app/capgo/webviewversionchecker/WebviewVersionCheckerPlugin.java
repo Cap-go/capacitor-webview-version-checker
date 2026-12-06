@@ -47,6 +47,7 @@ public class WebviewVersionCheckerPlugin extends Plugin {
         return sdf;
     });
 
+    private final String pluginVersion = "9.0.0";
     private final WebviewVersionChecker versionChecker = new WebviewVersionChecker();
 
     private RuntimeOptions runtimeOptions = new RuntimeOptions();
@@ -163,6 +164,17 @@ public class WebviewVersionCheckerPlugin extends Plugin {
             payload.put("url", url);
             call.resolve(payload);
         });
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
+        }
     }
 
     private void scheduleCheck(String source, RuntimeOptions options, @Nullable PluginCall call, boolean forcePrompt) {
