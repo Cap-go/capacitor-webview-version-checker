@@ -12,9 +12,11 @@ public class WebviewVersionCheckerPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "stopMonitoring", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getLastStatus", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "showUpdatePrompt", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openUpdatePage", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openUpdatePage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
+    private let pluginVersion: String = "9.0.0"
     private let implementation = WebviewVersionChecker()
 
     private var runtimeOptions = RuntimeOptions()
@@ -107,6 +109,10 @@ public class WebviewVersionCheckerPlugin: CAPPlugin, CAPBridgedPlugin {
                 "url": url
             ])
         }
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 
     private func runCheck(

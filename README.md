@@ -240,6 +240,7 @@ When provider detection is unavailable, fallback routing follows the same API-ra
 * [`addListener('statusChanged', ...)`](#addlistenerstatuschanged-)
 * [`addListener('webViewLatest', ...)`](#addlistenerwebviewlatest-)
 * [`addListener('webViewOutdated', ...)`](#addlistenerwebviewoutdated-)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -394,6 +395,26 @@ Fired when the state resolves to `outdated`.
 | **`listenerFunc`** | <code>(status: <a href="#webviewversionstatus">WebViewVersionStatus</a>) =&gt; void</code> |
 
 **Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+On web, resolves with `{ version: 'web' }`.
+
+On a native binary built before this method existed (9.1.0), the call rejects with
+code `UNIMPLEMENTED`: treat that as a plugin version older than 9.1.0.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.1.0
 
 --------------------
 
