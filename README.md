@@ -229,6 +229,16 @@ When provider detection is unavailable, fallback routing follows the same API-ra
 
 ## API
 
+<!-- capgo-related-plugins:start -->
+## Related Capgo Plugins
+
+### Related & complementary Capgo plugins
+
+- [`@capgo/capacitor-webview-crash`](https://github.com/Cap-go/capacitor-webview-crash) ([docs](https://capgo.app/docs/plugins/webview-crash/)) — Detects WebView render-process crashes, persists crash metadata (`getPendingCrashInfo`), and supports controlled native WebView restarts (`restartWebView`). Pair with `capacitor-webview-guardian` (background kills) and `capacitor-webview-version-checker` (outdated Android WebView engines).
+- [`@capgo/capacitor-webview-guardian`](https://github.com/Cap-go/capacitor-webview-guardian) ([docs](https://capgo.app/docs/plugins/webview-guardian/)) — Detects silent OS background WebView termination on foreground resume via heartbeat probes and automatically relaunches the WebView. Handles silent OS background kills; pair with `capacitor-webview-crash` for active render crashes.
+
+<!-- capgo-related-plugins:end -->
+
 <docgen-index>
 
 * [`check(...)`](#check)
