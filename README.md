@@ -227,8 +227,6 @@ The plugin resolves the active WebView provider package and version, then routes
 
 When provider detection is unavailable, fallback routing follows the same API-range rule above.
 
-## API
-
 <!-- capgo-related-plugins:start -->
 ## Related Capgo Plugins
 
@@ -238,6 +236,8 @@ When provider detection is unavailable, fallback routing follows the same API-ra
 - [`@capgo/capacitor-webview-guardian`](https://github.com/Cap-go/capacitor-webview-guardian) ([docs](https://capgo.app/docs/plugins/webview-guardian/)) — Detects silent OS background WebView termination on foreground resume via heartbeat probes and automatically relaunches the WebView. Handles silent OS background kills; pair with `capacitor-webview-crash` for active render crashes.
 
 <!-- capgo-related-plugins:end -->
+
+## API
 
 <docgen-index>
 
